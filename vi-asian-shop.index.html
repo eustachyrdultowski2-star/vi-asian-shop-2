@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vi Asian Shop — Azja zmieściła się na dwóch piętrach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --jade:#123832;
+    --jade-deep:#0A2622;
+    --jade-mid:#1B4F47;
+    --lacquer:#A8342A;
+    --lacquer-deep:#8A281F;
+    --amber:#E3A73E;
+    --amber-soft:#EFC77A;
+    --rice:#F3EBDA;
+    --rice-dim:#E8DEC8;
+    --charcoal:#1C1812;
+    --kimchi:#D9694F;
+    --line: rgba(243,235,218,0.16);
+    --line-dark: rgba(28,24,18,0.1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--rice);
+    color:var(--charcoal);
+    font-family:'Work Sans', sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  img,svg{display:block;max-width:100%;}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(18,56,50,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px;margin:0 auto;padding:16px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+    color:var(--rice);
+  }
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo-mark{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--lacquer);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces', serif;font-weight:600;font-size:18px;color:var(--rice);
+    border:1.5px solid var(--amber-soft);
+  }
+  .logo-text{font-family:'Fraunces', serif;font-size:19px;font-weight:600;letter-spacing:0.01em;}
+  .logo-text span{color:var(--amber-soft);font-style:italic;font-weight:400;font-size:15px;display:block;line-height:1;margin-top:-2px;letter-spacing:0.08em;}
+  .nav-links{display:flex;gap:30px;font-size:14.5px;}
+  .nav-links a{opacity:0.82;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    font-family:'Space Mono', monospace;font-size:13px;letter-spacing:0.04em;
+    background:var(--amber);color:var(--jade-deep);padding:10px 20px;border-radius:999px;
+    font-weight:700;
+  }
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:radial-gradient(ellipse at 78% 18%, var(--jade-mid) 0%, var(--jade) 45%, var(--jade-deep) 100%);
+    color:var(--rice);
+    overflow:hidden;
+    padding:96px 0 64px;
+  }
+  .hero-grid{
+    max-width:1180px;margin:0 auto;padding:0 32px;
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:40px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(38px, 5.4vw, 64px);
+    line-height:1.04;
+    margin-top:18px;
+    color:var(--rice);
+  }
+  .hero h1 em{
+    font-style:italic;color:var(--amber-soft);font-weight:500;
+  }
+  .hero .lead{
+    margin-top:22px;font-size:17.5px;line-height:1.6;max-width:480px;color:rgba(243,235,218,0.86);
+  }
+  .hero-cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--lacquer);color:var(--rice);
+    padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;
+    border:1px solid rgba(243,235,218,0.2);
+    transition:transform .25s ease, background .25s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{background:var(--lacquer-deep);transform:translateY(-2px);}
+  .btn-ghost{
+    padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;
+    border:1px solid rgba(243,235,218,0.35);color:var(--rice);
+    transition:background .25s ease, transform .25s ease;
+  }
+  .btn-ghost:hover{background:rgba(243,235,218,0.1);transform:translateY(-2px);}
+
+  .hero-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:38px;}
+  .pill{
+    font-family:'Space Mono', monospace;font-size:12px;letter-spacing:0.02em;
+    border:1px solid rgba(243,235,218,0.22);border-radius:999px;padding:7px 14px;
+    color:rgba(243,235,218,0.75);
+  }
+  .pill span{color:var(--amber-soft);}
+
+  .hero-shelf{position:relative;height:420px;}
+  .jar{position:absolute;filter:drop-shadow(0 18px 24px rgba(0,0,0,0.28));}
+  .jar.float{animation:bob 6s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0px);}50%{transform:translateY(-14px);}}
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust-strip{
+    background:var(--charcoal);color:var(--rice);
+    padding:26px 0;
+  }
+  .trust-inner{
+    max-width:1180px;margin:0 auto;padding:0 32px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  .trust-item{display:flex;gap:12px;align-items:flex-start;}
+  .trust-item .num{
+    font-family:'Space Mono', monospace;color:var(--amber);font-size:13px;flex-shrink:0;padding-top:2px;
+  }
+  .trust-item p{font-size:14px;line-height:1.4;color:rgba(243,235,218,0.9);}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:96px 0;}
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin-top:14px;}
+  .section-head p.sub{margin-top:16px;font-size:16.5px;color:#4A4438;line-height:1.6;}
+
+  /* ---------- FLOORS ---------- */
+  .floors{background:var(--rice);}
+  .floor-tabs{display:flex;gap:10px;margin-bottom:36px;}
+  .floor-tab{
+    background:transparent;border:1.5px solid var(--jade);color:var(--jade);
+    padding:11px 22px;border-radius:999px;font-weight:600;font-size:14.5px;
+    transition:all .2s ease;
+  }
+  .floor-tab.active{background:var(--jade);color:var(--rice);}
+  .floor-panel{display:none;}
+  .floor-panel.active{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .floor-card{
+    border:1px solid var(--line-dark);border-radius:14px;padding:22px 18px;
+    background:#FBF7EE;
+  }
+  .floor-card .tag{font-family:'Space Mono', monospace;font-size:11px;letter-spacing:0.06em;color:var(--lacquer);text-transform:uppercase;}
+  .floor-card h4{font-family:'Fraunces', serif;font-size:18px;font-weight:600;margin-top:8px;}
+  .floor-card p{font-size:13.5px;color:#5b5546;margin-top:6px;line-height:1.45;}
+  .floor-note{margin-top:28px;font-size:14.5px;color:#5b5546;font-style:italic;border-left:2px solid var(--amber);padding-left:16px;}
+
+  /* ---------- CATEGORIES ---------- */
+  .categories{background:#FBF7EE;}
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .cat-card{
+    background:var(--rice);border-radius:18px;padding:26px 22px 22px;
+    border:1px solid var(--line-dark);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .cat-card:hover{transform:translateY(-6px);box-shadow:0 20px 34px rgba(18,56,50,0.1);}
+  .cat-card .icon-wrap{width:52px;height:52px;margin-bottom:16px;}
+  .cat-card h3{font-size:18.5px;font-weight:600;}
+  .cat-card p{font-size:13.5px;color:#5b5546;margin-top:8px;line-height:1.5;}
+
+  /* ---------- KIMCHI SPOTLIGHT ---------- */
+  .kimchi-spotlight{
+    background:var(--jade-deep);color:var(--rice);position:relative;overflow:hidden;
+  }
+  .kimchi-grid{
+    display:grid;grid-template-columns:0.85fr 1.15fr;gap:56px;align-items:center;
+  }
+  .kimchi-spotlight .eyebrow{color:var(--kimchi);}
+  .kimchi-spotlight h2{font-size:clamp(28px,3.4vw,42px);margin-top:14px;color:var(--rice);}
+  .kimchi-spotlight .quote{
+    margin-top:24px;font-family:'Fraunces', serif;font-style:italic;font-size:20px;
+    color:var(--amber-soft);line-height:1.5;
+  }
+  .kimchi-spotlight .quote-attr{
+    margin-top:10px;font-family:'Space Mono', monospace;font-size:12.5px;color:rgba(243,235,218,0.65);
+  }
+  .kimchi-spotlight p.desc{margin-top:20px;font-size:16px;color:rgba(243,235,218,0.85);line-height:1.65;max-width:480px;}
+  .kimchi-jar-frame{display:flex;justify-content:center;}
+
+  /* ---------- PROMO MARQUEE ---------- */
+  .promo-marquee{
+    background:var(--amber);color:var(--jade-deep);
+    padding:16px 0;overflow:hidden;white-space:nowrap;
+    border-top:1px solid var(--jade-deep);border-bottom:1px solid var(--jade-deep);
+  }
+  .marquee-track{display:inline-flex;animation:scroll-left 26s linear infinite;}
+  .marquee-track span{
+    font-family:'Space Mono', monospace;font-weight:700;font-size:14.5px;letter-spacing:0.03em;
+    padding:0 28px;text-transform:uppercase;
+  }
+  @keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{background:var(--rice);}
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .review-card{
+    background:#FBF7EE;border:1px solid var(--line-dark);border-radius:16px;padding:24px;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .review-stars{color:var(--amber);font-size:14px;letter-spacing:2px;}
+  .review-card p.quote-text{font-size:15px;line-height:1.55;color:var(--charcoal);flex-grow:1;}
+  .review-meta{display:flex;align-items:center;gap:10px;font-size:13px;color:#6b6455;border-top:1px solid var(--line-dark);padding-top:12px;}
+  .review-meta .avatar{
+    width:30px;height:30px;border-radius:50%;background:var(--jade);color:var(--rice);
+    display:flex;align-items:center;justify-content:center;font-family:'Fraunces', serif;font-weight:600;font-size:13px;flex-shrink:0;
+  }
+  .review-meta .name{font-weight:600;color:var(--charcoal);}
+  .review-meta .badge{font-family:'Space Mono', monospace;font-size:10.5px;color:var(--lacquer);text-transform:uppercase;letter-spacing:0.03em;}
+
+  /* ---------- VISIT ---------- */
+  .visit{background:var(--charcoal);color:var(--rice);}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .visit .eyebrow{color:var(--amber-soft);}
+  .visit h2{color:var(--rice);font-size:clamp(28px,3.4vw,40px);margin-top:14px;}
+  .visit-details{margin-top:28px;display:flex;flex-direction:column;gap:22px;}
+  .visit-row{display:flex;gap:16px;}
+  .visit-row .label{
+    font-family:'Space Mono', monospace;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--amber-soft);width:110px;flex-shrink:0;padding-top:2px;
+  }
+  .visit-row .value{font-size:15.5px;color:rgba(243,235,218,0.9);line-height:1.55;}
+  .map-card{
+    border:1px solid rgba(243,235,218,0.18);border-radius:18px;overflow:hidden;
+    background:linear-gradient(145deg, #24201A 0%, #1C1812 100%);
+  }
+  .map-visual{height:260px;position:relative;}
+  .map-card .map-cta{
+    padding:20px 24px;border-top:1px solid rgba(243,235,218,0.14);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .map-card .map-cta p{font-size:13.5px;color:rgba(243,235,218,0.7);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--jade-deep);color:rgba(243,235,218,0.7);padding:48px 0 28px;}
+  .footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;padding-bottom:32px;border-bottom:1px solid rgba(243,235,218,0.12);}
+  .footer-links{display:flex;gap:28px;font-size:14px;}
+  .footer-links a:hover{color:var(--amber-soft);}
+  .footer-bottom{display:flex;justify-content:space-between;padding-top:22px;font-size:12.5px;flex-wrap:wrap;gap:10px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 920px){
+    .nav-links{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-shelf{height:260px;order:-1;}
+    .trust-inner{grid-template-columns:repeat(2,1fr);}
+    .floor-panel.active{grid-template-columns:repeat(2,1fr);}
+    .cat-grid{grid-template-columns:repeat(2,1fr);}
+    .kimchi-grid{grid-template-columns:1fr;gap:32px;}
+    .kimchi-jar-frame{order:-1;}
+    .review-grid{grid-template-columns:1fr;}
+    .visit-grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .jar.float{animation:none;}
+    .marquee-track{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-mark">V</div>
+      <div class="logo-text">Vi Asian Shop<span>SPIŻARNIA AZJI</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#co-znajdziesz">Co znajdziesz</a>
+      <a href="#kimchi">Kimchi</a>
+      <a href="#opinie">Opinie</a>
+      <a href="#odwiedz-nas">Odwiedź nas</a>
+    </div>
+    <a href="#odwiedz-nas" class="nav-cta">Zaplanuj wizytę</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">SKLEP AZJATYCKI · DWA PIĘTRA · WARSZAWA</p>
+      <h1>Azja zmieściła się<br><em>na dwóch piętrach.</em></h1>
+      <p class="lead">Przyprawy, sosy, zupki, słodycze i kimchi robione na miejscu — wszystko, czego nie znajdziesz w dziale orientalnym wielkiego marketu. Regały sięgają od parteru po niższy poziom, a obsługa naprawdę zna każdą z nich.</p>
+      <div class="hero-cta">
+        <a href="#odwiedz-nas" class="btn-primary">Zaplanuj wizytę</a>
+        <a href="#co-znajdziesz" class="btn-ghost">Zobacz co u nas znajdziesz</a>
+      </div>
+      <div class="hero-pills">
+        <div class="pill"><span>★</span> „bardzo dobrze zaopatrzony"</div>
+        <div class="pill"><span>★</span> „obsługa przemiła"</div>
+        <div class="pill"><span>★</span> „kimchi własnej roboty"</div>
+      </div>
+    </div>
+    <div class="hero-shelf" aria-hidden="true">
+      <!-- Jar 1: spice jar -->
+      <svg class="jar float" style="top:10px;left:40%;width:118px;" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="14" width="60" height="18" rx="4" fill="#8A281F"/>
+        <rect x="38" y="4" width="44" height="12" rx="3" fill="#A8342A"/>
+        <path d="M22 32 h76 v96 a12 12 0 0 1 -12 12 h-52 a12 12 0 0 1 -12 -12 z" fill="#EFC77A" stroke="#8A281F" stroke-width="2"/>
+        <rect x="30" y="60" width="60" height="48" rx="6" fill="#F3EBDA" stroke="#8A281F" stroke-width="1.5"/>
+        <path d="M42 84 q6 -14 12 0 q6 -14 12 0" fill="none" stroke="#A8342A" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="72" cy="76" r="3.5" fill="#A8342A"/>
+      </svg>
+      <!-- Jar 2: kimchi crock -->
+      <svg class="jar float" style="top:150px;left:2%;width:140px;animation-delay:1.2s;" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="75" cy="18" rx="30" ry="10" fill="#8A281F"/>
+        <path d="M35 20 q-14 60 6 110 q10 22 34 22 q24 0 34 -22 q20 -50 6 -110 z" fill="#1B4F47" stroke="#0A2622" stroke-width="2"/>
+        <path d="M35 20 q40 14 80 0" fill="none" stroke="#0A2622" stroke-width="1.5" opacity="0.4"/>
+        <rect x="52" y="70" width="46" height="32" rx="5" fill="#F3EBDA" stroke="#0A2622" stroke-width="1.5"/>
+        <text x="75" y="92" font-family="Space Mono, monospace" font-size="11" fill="#A8342A" text-anchor="middle" font-weight="700">KIMCHI</text>
+      </svg>
+      <!-- Jar 3: sauce bottle -->
+      <svg class="jar float" style="top:220px;left:48%;width:90px;animation-delay:2.4s;" viewBox="0 0 100 170" xmlns="http://www.w3.org/2000/svg">
+        <rect x="40" y="6" width="20" height="20" rx="3" fill="#0A2622"/>
+        <path d="M42 26 v20 q-18 10 -18 34 v56 a10 10 0 0 0 10 10 h32 a10 10 0 0 0 10 -10 v-56 q0 -24 -18 -34 v-20 z" fill="#A8342A" stroke="#0A2622" stroke-width="2"/>
+        <rect x="30" y="90" width="40" height="34" rx="5" fill="#F3EBDA" stroke="#0A2622" stroke-width="1.5"/>
+      </svg>
+      <!-- Jar 4: noodle cup -->
+      <svg class="jar float" style="top:60px;left:74%;width:110px;animation-delay:0.6s;" viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+        <path d="M28 30 h64 l-8 96 a10 10 0 0 1 -10 9 h-28 a10 10 0 0 1 -10 -9 z" fill="#E3A73E" stroke="#8A281F" stroke-width="2"/>
+        <ellipse cx="60" cy="30" rx="32" ry="9" fill="#EFC77A" stroke="#8A281F" stroke-width="2"/>
+        <path d="M40 52 q10 10 0 20 q10 10 0 20 q10 10 0 20" fill="none" stroke="#8A281F" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+        <path d="M58 52 q10 10 0 20 q10 10 0 20 q10 10 0 20" fill="none" stroke="#8A281F" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+        <path d="M76 52 q10 10 0 20 q10 10 0 20 q10 10 0 20" fill="none" stroke="#8A281F" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="num">01</span><p>Dwa piętra pełne produktów, jakich nie ma w dziale azjatyckim wielkich sklepów.</p></div>
+    <div class="trust-item"><span class="num">02</span><p>Kimchi robione na miejscu, według własnej receptury.</p></div>
+    <div class="trust-item"><span class="num">03</span><p>Promocje 1+1 pojawiają się regularnie, nie tylko od święta.</p></div>
+    <div class="trust-item"><span class="num">04</span><p>Obsługa, która zna te półki lepiej niż niejeden przewodnik.</p></div>
+  </div>
+</section>
+
+<section class="section floors" id="co-znajdziesz">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">GDZIE CZEGO SZUKAĆ</p>
+      <h2>Dwa piętra, jedna misja: żebyś znalazł to, po co przyszedłeś.</h2>
+      <p class="sub">Sklep rozciąga się na dwóch poziomach — regały nie kończą się na parterze. Wybierz piętro i sprawdź, co na nim czeka.</p>
+    </div>
+    <div class="floor-tabs">
+      <button class="floor-tab active" data-floor="parter">Parter</button>
+      <button class="floor-tab" data-floor="dol">Niższy poziom</button>
+    </div>
+    <div class="floor-panel active" data-floor="parter">
+      <div class="floor-card"><p class="tag">Codzienność</p><h4>Przyprawy i zioła</h4><p>Curry, sambal, pasty curry, mieszanki do kuchni tajskiej, wietnamskiej i indyjskiej.</p></div>
+      <div class="floor-card"><p class="tag">Szybki obiad</p><h4>Zupki i makarony</h4><p>Instant ramen, udon, ryżowy makaron i wszystkie dodatki, które je uzupełniają.</p></div>
+      <div class="floor-card"><p class="tag">Baza smaku</p><h4>Sosy i pasty</h4><p>Sos sojowy, ostrygowy, hoisin, gochujang — pełne półki, nie pojedyncze butelki.</p></div>
+      <div class="floor-card"><p class="tag">Na słodko i słono</p><h4>Przekąski</h4><p>Chipsy krewetkowe, ciastka ryżowe, słodycze z Japonii, Korei i Wietnamu.</p></div>
+    </div>
+    <div class="floor-panel" data-floor="dol">
+      <div class="floor-card"><p class="tag">Robione na miejscu</p><h4>Kimchi i fermenty</h4><p>Własna receptura, świeże partie — jeden z najczęściej wracających powodów odwiedzin.</p></div>
+      <div class="floor-card"><p class="tag">Specjalizacja</p><h4>Kuchnia japońska</h4><p>Miso, dashi, ryż sushi, nori i akcesoria do przygotowania w domu.</p></div>
+      <div class="floor-card"><p class="tag">Specjalizacja</p><h4>Kuchnia indyjska</h4><p>Przyprawy korzenne, soczewica, ghee i pasty, których szukasz bez skutku gdzie indziej.</p></div>
+      <div class="floor-card"><p class="tag">Do picia</p><h4>Napoje i importy</h4><p>Herbaty, napoje owocowe, sezonowe dostawy prosto z regionu.</p></div>
+    </div>
+    <p class="floor-note">„Fajny sklep dwu piętrowy, dużo ciekawych produktów.” — Jan Podworski</p>
+  </div>
+</section>
+
+<section class="section categories">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">ASORTYMENT</p>
+      <h2>Selekcja, nie przypadek.</h2>
+      <p class="sub">Każda kategoria jest dobierana ręcznie — stąd wybór, którego próżno szukać w dziale orientalnym przeciętnego marketu.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <svg class="icon-wrap" viewBox="0 0 52 52"><rect x="8" y="18" width="36" height="28" rx="6" fill="#EFC77A" stroke="#123832" stroke-width="2"/><rect x="14" y="8" width="24" height="12" rx="3" fill="#A8342A"/></svg>
+        <h3>Przyprawy świata</h3>
+        <p>Tajlandia, Wietnam, Indie, Korea, Japonia — jedna ściana, cały kontynent.</p>
+      </div>
+      <div class="cat-card">
+        <svg class="icon-wrap" viewBox="0 0 52 52"><path d="M10 12 h32 l-5 32 a5 5 0 0 1 -5 4 h-12 a5 5 0 0 1 -5 -4 z" fill="#E3A73E" stroke="#123832" stroke-width="2"/><ellipse cx="26" cy="12" rx="16" ry="4.5" fill="#F3EBDA" stroke="#123832" stroke-width="2"/></svg>
+        <h3>Zupki i makarony</h3>
+        <p>Od klasycznego instant ramenu po makarony ryżowe na dania własnej roboty.</p>
+      </div>
+      <div class="cat-card">
+        <svg class="icon-wrap" viewBox="0 0 52 52"><ellipse cx="26" cy="14" rx="24" ry="6" fill="#1B4F47" stroke="#123832" stroke-width="2"/><path d="M4 14 q-6 22 8 30 q14 6 28 0 q14 -8 8 -30" fill="#1B4F47" stroke="#123832" stroke-width="2"/></svg>
+        <h3>Kimchi i fermenty</h3>
+        <p>Świeże partie robione na miejscu — bez konserwantów, bez kompromisów.</p>
+      </div>
+      <div class="cat-card">
+        <svg class="icon-wrap" viewBox="0 0 52 52"><rect x="16" y="6" width="10" height="14" rx="3" fill="#123832"/><path d="M18 20 v10 q-9 5 -9 17 v6 a5 5 0 0 0 5 5 h16 a5 5 0 0 0 5 -5 v-6 q0 -12 -9 -17 v-10 z" fill="#A8342A" stroke="#123832" stroke-width="2"/></svg>
+        <h3>Sosy i pasty</h3>
+        <p>Soja, ostrygowy, hoisin, gochujang — pełne regały, nie pojedyncze buteleczki.</p>
+      </div>
+      <div class="cat-card">
+        <svg class="icon-wrap" viewBox="0 0 52 52"><rect x="6" y="14" width="40" height="30" rx="5" fill="#F3EBDA" stroke="#123832" stroke-width="2"/><path d="M14 26 h24 M14 34 h24" stroke="#A8342A" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>Słodycze i przekąski</h3>
+        <p>Chipsy krewetkowe, ciastka ryżowe, słodycze z całej Azji do podjadania.</p>
+      </div>
+      <div class="cat-card">
+        <svg class="icon-wrap" viewBox="0 0 52 52"><path d="M10 20 h32 v8 a16 16 0 0 1 -32 0 z" fill="#E3A73E" stroke="#123832" stroke-width="2"/><path d="M42 22 h4 a6 6 0 0 1 0 12 h-4" fill="none" stroke="#123832" stroke-width="2"/></svg>
+        <h3>Kuchnia japońska</h3>
+        <p>Miso, dashi, ryż sushi, nori i to, czego brakuje w każdej domowej kuchni.</p>
+      </div>
+      <div class="cat-card">
+        <svg class="icon-wrap" viewBox="0 0 52 52"><circle cx="26" cy="24" r="18" fill="#A8342A" stroke="#123832" stroke-width="2"/><path d="M26 12 v24 M14 24 h24" stroke="#F3EBDA" stroke-width="2"/></svg>
+        <h3>Kuchnia indyjska</h3>
+        <p>Przyprawy korzenne, soczewica, ghee — baza pod curry i dania jednogarnkowe.</p>
+      </div>
+      <div class="cat-card">
+        <svg class="icon-wrap" viewBox="0 0 52 52"><path d="M20 6 h12 l-2 14 h6 l-16 26 4 -18 h-6 z" fill="#E3A73E" stroke="#123832" stroke-width="2"/></svg>
+        <h3>Napoje i importy</h3>
+        <p>Herbaty, napoje owocowe i sezonowe dostawy prosto z regionu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="kimchi-spotlight section" id="kimchi">
+  <div class="wrap kimchi-grid">
+    <div class="kimchi-jar-frame">
+      <svg width="240" height="280" viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="120" cy="30" rx="52" ry="16" fill="#8A281F"/>
+        <path d="M56 32 q-24 100 10 180 q16 36 54 36 q38 0 54 -36 q34 -80 10 -180 z" fill="#1B4F47" stroke="#E3A73E" stroke-width="2.5"/>
+        <path d="M56 32 q64 22 128 0" fill="none" stroke="#E3A73E" stroke-width="1.5" opacity="0.5"/>
+        <rect x="80" y="118" width="80" height="52" rx="8" fill="#F3EBDA" stroke="#8A281F" stroke-width="2"/>
+        <text x="120" y="150" font-family="Space Mono, monospace" font-size="17" fill="#A8342A" text-anchor="middle" font-weight="700">KIMCHI</text>
+        <text x="120" y="164" font-family="Space Mono, monospace" font-size="9" fill="#8A281F" text-anchor="middle" letter-spacing="1">WŁASNEJ ROBOTY</text>
+      </svg>
+    </div>
+    <div>
+      <p class="eyebrow">ROBIMY TO SAMI</p>
+      <h2>Kimchi, które sprowadza ludzi z powrotem.</h2>
+      <p class="desc">Fermentujemy je na miejscu, partiami — dlatego smakuje inaczej niż to z półki w wielkim markecie. To jeden z tych produktów, o który klienci pytają, zanim jeszcze przekroczą próg.</p>
+      <p class="quote">„Polecam też kimchi ich własnej roboty, jest przepyszne!”</p>
+      <p class="quote-attr">— DOMINIKA KISZKIEL, LOKALNY PRZEWODNIK</p>
+    </div>
+  </div>
+</section>
+
+<div class="promo-marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>PROMOCJA 1+1</span><span>★</span><span>NOWE DOSTAWY CO TYDZIEŃ</span><span>★</span><span>KIMCHI ŚWIEŻA PARTIA</span><span>★</span>
+    <span>PROMOCJA 1+1</span><span>★</span><span>NOWE DOSTAWY CO TYDZIEŃ</span><span>★</span><span>KIMCHI ŚWIEŻA PARTIA</span><span>★</span>
+  </div>
+</div>
+
+<section class="section reviews" id="opinie">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">GOOGLE · OPINIE KLIENTÓW</p>
+      <h2>Nie wierz nam na słowo.</h2>
+      <p class="sub">To, co o nas mówią, mówi więcej niż jakikolwiek slogan.</p>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <p class="review-stars">★★★★★</p>
+        <p class="quote-text">„Bardzo dobrze zaopatrzony, dobra selekcja produktów, ceny w granicach przyzwoitości, obsługa przemiła.”</p>
+        <div class="review-meta"><div class="avatar">A</div><div><div class="name">Alicja Chylińska</div><div class="badge">3 opinie</div></div></div>
+      </div>
+      <div class="review-card">
+        <p class="review-stars">★★★★★</p>
+        <p class="quote-text">„Świetny sklep, gigantyczny wybór produktów, które nie są dostępne w działach azjatyckich w wielkich sklepach.”</p>
+        <div class="review-meta"><div class="avatar">Z</div><div><div class="name">Zofia Guła</div><div class="badge">Lokalny przewodnik · 278 opinii</div></div></div>
+      </div>
+      <div class="review-card">
+        <p class="review-stars">★★★★★</p>
+        <p class="quote-text">„Super obsługa i świetne wyposażenie! Bardzo ciekawy wybór i często promocje np. 1+1.”</p>
+        <div class="review-meta"><div class="avatar">C</div><div><div class="name">causeiloveyou1</div><div class="badge">10 opinii</div></div></div>
+      </div>
+      <div class="review-card">
+        <p class="review-stars">★★★★★</p>
+        <p class="quote-text">„Kupuję tam przyprawy do kuchni japońskiej, indyjskiej, różne składniki. Polecam też kimchi ich własnej roboty!”</p>
+        <div class="review-meta"><div class="avatar">D</div><div><div class="name">Dominika Kiszkiel</div><div class="badge">Lokalny przewodnik · 16 opinii</div></div></div>
+      </div>
+      <div class="review-card">
+        <p class="review-stars">★★★★★</p>
+        <p class="quote-text">„Bardzo mili ludzie tam pracują! Jest duży wybór różnych produktów i rzeczy azjatyckich.”</p>
+        <div class="review-meta"><div class="avatar">D</div><div><div class="name">Diana !</div><div class="badge">Lokalny przewodnik · 33 opinie</div></div></div>
+      </div>
+      <div class="review-card">
+        <p class="review-stars">★★★★★</p>
+        <p class="quote-text">„Wspaniały sklep, szeroki asortyment, sympatyczna obsługa. Bardzo brakowało w okolicy takiego miejsca.”</p>
+        <div class="review-meta"><div class="avatar">Z</div><div><div class="name">Zofia G.</div><div class="badge">Lokalny przewodnik</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section visit" id="odwiedz-nas">
+  <div class="wrap visit-grid">
+    <div>
+      <p class="eyebrow">ODWIEDŹ NAS</p>
+      <h2>Wpadnij, zobacz obie kondygnacje.</h2>
+      <div class="visit-details">
+        <div class="visit-row"><span class="label">Adres</span><span class="value">[Uzupełnij adres sklepu], Warszawa</span></div>
+        <div class="visit-row"><span class="label">Godziny</span><span class="value">Pon–Sob: 9:00–20:00<br>Niedziela: 10:00–18:00</span></div>
+        <div class="visit-row"><span class="label">Kontakt</span><span class="value">[Uzupełnij numer telefonu]<br>[Uzupełnij adres e-mail]</span></div>
+        <div class="visit-row"><span class="label">Piętra</span><span class="value">Parter i niższy poziom — dwie kondygnacje regałów do przejścia.</span></div>
+      </div>
+      <a href="#" class="btn-primary" style="margin-top:28px;display:inline-block;">Wyznacz trasę</a>
+    </div>
+    <div class="map-card">
+      <div class="map-visual">
+        <svg width="100%" height="100%" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="260" fill="#1C1812"/>
+          <path d="M0 60 H400 M0 130 H400 M0 200 H400" stroke="#2A251C" stroke-width="1"/>
+          <path d="M60 0 V260 M180 0 V260 M300 0 V260" stroke="#2A251C" stroke-width="1"/>
+          <circle cx="200" cy="130" r="10" fill="#A8342A"/>
+          <circle cx="200" cy="130" r="20" fill="none" stroke="#A8342A" stroke-width="1.5" opacity="0.5"/>
+          <circle cx="200" cy="130" r="32" fill="none" stroke="#A8342A" stroke-width="1" opacity="0.3"/>
+          <text x="200" y="170" font-family="Space Mono, monospace" font-size="11" fill="#E3A73E" text-anchor="middle">VI ASIAN SHOP</text>
+        </svg>
+      </div>
+      <div class="map-cta">
+        <p>Mapa poglądowa — podłącz właściwą lokalizację po publikacji.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="logo">
+        <div class="logo-mark">V</div>
+        <div class="logo-text" style="color:var(--rice);">Vi Asian Shop<span>SPIŻARNIA AZJI</span></div>
+      </div>
+      <div class="footer-links">
+        <a href="#co-znajdziesz">Co znajdziesz</a>
+        <a href="#kimchi">Kimchi</a>
+        <a href="#opinie">Opinie</a>
+        <a href="#odwiedz-nas">Odwiedź nas</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Vi Asian Shop. Wszystkie prawa zastrzeżone.</p>
+      <p>Warszawa · Sklep spożywczy azjatycki</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Floor tab switching
+  document.querySelectorAll('.floor-tab').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var floor = btn.getAttribute('data-floor');
+      document.querySelectorAll('.floor-tab').forEach(function(b){b.classList.remove('active');});
+      document.querySelectorAll('.floor-panel').forEach(function(p){p.classList.remove('active');});
+      btn.classList.add('active');
+      document.querySelector('.floor-panel[data-floor="' + floor + '"]').classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
